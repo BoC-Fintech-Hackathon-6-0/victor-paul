@@ -8,6 +8,8 @@ class User < ApplicationRecord
   has_many :cards
   has_many :coupons
 
+  has_many :user_rewards
+  has_many :rewards, through: :user_rewards
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 end
