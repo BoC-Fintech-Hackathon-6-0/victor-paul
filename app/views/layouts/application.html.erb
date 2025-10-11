@@ -23,6 +23,18 @@
   </head>
 
   <body>
+    <% if alert %>
+      <h4 class="bg-danger text-white p-3">
+        <%= alert %>
+      </h4>
+    <% end %>
+    
+    <% if notice %>
+      <h4 class="bg-success text-white p-3">
+        <%= notice %>
+      </h4>
+    <% end %>
+    
     <%= yield %>
   </body>
 </html>
