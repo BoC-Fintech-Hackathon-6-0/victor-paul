@@ -29,12 +29,12 @@
 <div  class="mb-3">
   <%= image_tag "laptop.jpg", style: "width:100%" %>
   <h2>15% of Laptop</h2>
-  <h4 class="btn btn-primary">250 Tokens</h4>
+  <%= link_to "250 Tokens", user_offers_path(offer_id: Offer.find_by(category: "jinius").id ),data: { turbo_method: :post }, class: "btn btn-primary" %>
 </div>
 
 <div>
   <%= image_tag "airpods.jpg", style: "width:100%" %>
   <h2>10% of Airpods</h2>
-  <h4 class="btn btn-primary">200 Tokens</h4>
+  <%= link_to "200 Tokens", user_offers_path(offer_id: Offer.find_by(category: "jinius").id ),data: { turbo_method: :post }, class: "btn btn-primary" %>
 </div>
 
