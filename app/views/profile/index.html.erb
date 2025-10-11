@@ -1,0 +1,50 @@
+<h2>Monthly Recycling Summary</h2>
+
+<!-- Canvas for the chart -->
+<div style="width: 100%; max-width: 700px; height: 400px;">
+  <canvas id="monthlyChart"></canvas>
+</div>
+
+<!-- Include Chart.js via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Properly embed Ruby hash as JavaScript object
+  const chartData = <%= monthly_recycling_chart_data(@user).to_json.html_safe %>;
+
+  console.log(chartData); // optional: check in browser console
+
+  const ctx = document.getElementById('monthlyChart').getContext('2d');
+
+  const monthlyChart = new Chart(ctx, {
+    type: 'line', // <-- changed from 'bar' to 'line'
+    data: {
+      labels: chartData.labels, // ["2025-01","2025-02",...]
+      datasets: [{
+        label: 'Recycling Amount',
+        data: chartData.data, // [50,70,30,...]
+        fill: false, // no area under the line
+        borderColor: 'rgba(54, 162, 235, 1)',
+        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+        tension: 0.3, // smooth line curves
+        pointRadius: 5, // size of points
+        pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+        pointBorderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 10 }
+        }
+      },
+      plugins: {
+        legend: { display: true },
+        tooltip: { enabled: true }
+      }
+    }
+  });
+</script>

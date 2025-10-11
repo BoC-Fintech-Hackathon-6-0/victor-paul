@@ -26,6 +26,9 @@ class UsersController < ApplicationController
       user = latest_session.user
       user.tokens += amount
       user.exp += amount
+
+      user.recycling_events.create(transaction_date: Date.today, amount: amount)
+
       user.save!
 
       latest_session.destroy!

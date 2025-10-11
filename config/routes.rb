@@ -21,7 +21,7 @@ Rails.application.routes.draw do
   resources :user_offers, only: %i[ create]
   resources :coupons, only: %i[ index ]
   resources :rewards, only: %i[ index ]
-  
+  resources :profile, only: %i[ index ]
   get '/api/add_tokens', to: 'users#add_tokens'
 
 end
