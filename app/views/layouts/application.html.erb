@@ -29,15 +29,15 @@
   <body>
     <div style="max-width:375px; min-height:100vh; margin:0 auto; position:relative;">
     <% if alert %>
-      <h4 class="bg-danger text-white p-3 mb-0">
+      <div class="alert alert-danger mb-0" role="alert">
         <%= alert %>
-      </h4>
+      </div>
     <% end %>
     
     <% if notice %>
-      <h4 class="bg-success text-white p-3 mb-0">
+      <div class="alert alert-success mb-0" role="=alert">
         <%= notice %>
-      </h4>
+      </div>
     <% end %>
     <%= render 'shared/navbar' %>
     <%= yield %>
