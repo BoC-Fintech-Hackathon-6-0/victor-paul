@@ -25,7 +25,7 @@ class HomepageController < ApplicationController
   end
 
   def xp_for_level(level)
-    (5.0 / 8) * ((2 * level + 1) ** 2 - 9) + 5
+    (5.0 / 8) * ((2 * level + 1) ** 2 - 9)
   end
 
   def percent_to_next_level
