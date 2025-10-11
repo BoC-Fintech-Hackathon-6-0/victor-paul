@@ -1,0 +1,14 @@
+<h1 class="text-primary fw-bold">Rewards</h1>
+
+<div class="d-flex flex-column justify-content-start align-items-center mb-3">
+  <h1 class="btn btn-primary rounded-5 px-5 shadow" style="font-size:35px">Level <%= @level %></h1>
+  <% @rewards.each do |reward| %>
+    <% color = reward.level > @level ? "primary" : "secondary" %>
+    <div style="height:40px; width:10px;" class="bg-<%= color %>"></div>
+    <div style="height:200px; width:200px; border-radius:200px; display:grid; place-items:center;" class="border border-5 border-<%= color %>">
+      <p class="mb-0"><%= reward.description %></p>
+    </div>
+    <div class="fs-1 border border-5 border-<%= color %> px-5 rounded-5">Level <%= reward.level %></div>
+  <% end %>
+</div>
+

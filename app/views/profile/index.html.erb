@@ -1,15 +1,21 @@
-<h2>Monthly Recycling Summary</h2>
+<h1 class="text-primary fw-bold">Profile</h1>
+<%= button_to "Log Out", session_path(Current.session), method: :delete, class: "btn btn-danger mb-3" %>
 
-<!-- Canvas for the chart -->
+<h4 class="mb-0">Monthly Recycling Summary:</h4>
 <div style="width: 100%; max-width: 700px; height: 400px;">
   <canvas id="monthlyChart"></canvas>
 </div>
 
+<h4 class="mb-0 mt-4">Past Exchanges</h4>
+<% @past_exchanges.each do |exchange| %>
+  <%= exchange.inspect %>
+<% end %>
+
 <!-- Include Chart.js via CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
   // Properly embed Ruby hash as JavaScript object
+  document.addEventListener("DOMContentLoaded", function() {
   const chartData = <%= monthly_recycling_chart_data(@user).to_json.html_safe %>;
 
   console.log(chartData); // optional: check in browser console
@@ -21,7 +27,7 @@
     data: {
       labels: chartData.labels, // ["2025-01","2025-02",...]
       datasets: [{
-        label: 'Recycling Amount',
+        label: 'Bottles Recycled',
         data: chartData.data, // [50,70,30,...]
         fill: false, // no area under the line
         borderColor: 'rgba(54, 162, 235, 1)',
@@ -46,5 +52,6 @@
         tooltip: { enabled: true }
       }
     }
+  });
   });
 </script>
