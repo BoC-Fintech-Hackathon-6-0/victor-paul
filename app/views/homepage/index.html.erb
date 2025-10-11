@@ -1,1 +1,5 @@
-<%= button_to "Log Out", session_path, method: :delete, notice: "Logged Out Successfully" %>
+<div class="d-flex flex-column justify-content-center align-items-center">
+  <h1 class="text-primary fw-bold"><%= "Level #{@level}" %></h1>
+
+  <%= button_to "Log Out", session_path, method: :delete, notice: "Logged Out Successfully" %>
+</div>

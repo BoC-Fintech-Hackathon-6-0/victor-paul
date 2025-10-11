@@ -3,7 +3,7 @@ class HomepageController < ApplicationController
 
   def index
     @user = Current.session.user
-    @level = get_level(@user.exp)
+    @level = get_level
 
     tokens = @user.tokens + @user.offers.sum(:tokens)
     @carbon = tokens * 0.2
@@ -21,9 +21,8 @@ class HomepageController < ApplicationController
   end
 
   private
-  def get_level(xp)
-    level = ((-1 + Math.sqrt((8.0/5) * xp + 9)) / 2).floor
-    return level
+  def get_level
+    ((-1 + Math.sqrt((8.0/5) * @user.exp + 9)) / 2).floor
   end
 
 end
