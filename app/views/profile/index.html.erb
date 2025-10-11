@@ -1,4 +1,8 @@
-<%= button_to "Log Out", session_path, method: :delete, class: "btn btn-danger" %>
+<h1 class="text-primary fw-bold">Profile</h1>
+<%= button_to "Log Out", session_path, method: :delete, class: "btn btn-danger mb-4" %>
+
+<h2>Monthly Recycling Summary</h2>
+<div id="summary" class="mb-5"></div>
 
 <h2 class="mb-3 mt-4">Past Exchanges</h2>
 <% @past_exchanges.each do |exchange| %>
@@ -9,58 +13,20 @@
 <% end %>
 <hr>
  
-<h2>Monthly Recycling Summary</h2>
 
-<!-- Canvas container -->
-<div style="width: 100%; max-width: 700px; height: 400px;">
-  <canvas id="monthlyChart"></canvas>
-</div>
+ <script>
+var trace1 = {
+  x: <%= raw @keys_array.to_json %>,
+  y: <%= raw @values_array.to_json %>,
+  type: 'scatter'
+};
 
-<!-- Include Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js
-"></script>
+var layout = {
+  margin: { l: 20, r: 0, t: 0, b: 40 }
+};
 
-<script>
-  function renderMonthlyChart() {
-    const canvas = document.getElementById('monthlyChart');
-    if (!canvas) return; // canvas not yet in DOM
+console.log(trace1);
 
-    const chartData = <%= monthly_recycling_chart_data(@user).to_json.html_safe %>;
-    const ctx = canvas.getContext('2d');
-
-    window.monthlyChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: chartData.labels,           // ["2025-01","2025-02",...]
-        datasets: [{
-          label: 'Recycling Amount',
-          data: chartData.data,             // [50,70,30,...]
-          fill: false,
-          borderColor: 'rgba(0, 153, 255, 1)',
-          backgroundColor: 'rgba(54, 162, 235, 0.5)',
-          tension: 0.3,
-          pointRadius: 5,
-          pointBackgroundColor: 'rgba(54, 162, 235, 1)',
-          pointBorderColor: '#fff'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: { stepSize: 10 }
-          }
-        },
-        plugins: {
-          legend: { display: true },
-          tooltip: { enabled: true }
-        }
-      }
-    });
-  }
-
-  // Turbo-safe: run on initial load and every Turbo page visit
-  document.addEventListener('turbo:load', renderMonthlyChart);
+var data = [trace1];
+Plotly.newPlot('summary', data, layout);
 </script>
