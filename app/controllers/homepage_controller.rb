@@ -4,12 +4,13 @@ class HomepageController < ApplicationController
   def index
     @user = Current.session.user
     @level = get_level
-    @exp_for_next_level = xp_for_level(@level)
+    @exp_for_next_level = xp_for_level(@level+1) - xp_for_level(@level)
     @percent_to_next_level = percent_to_next_level
     tokens = @user.tokens + @user.offers.sum(:tokens)
     @carbon = (tokens * 0.2).round(2)
+    @bottles_to_level_up = xp_for_level(@level+1) - @user.exp
 
-    qr = RQRCode::QRCode.new("http://198.192.50.70/recycling_sessions/new?user_id=#{@user.id}") 
+    qr = RQRCode::QRCode.new("http://192.168.50.70:3000/recycling_sessions/new?user_id=#{@user.id}") 
     @svg = qr.as_svg(
       offset: 0,
       color: '000',
@@ -28,7 +29,7 @@ class HomepageController < ApplicationController
   end
 
   def percent_to_next_level
-    (@user.exp/@exp_for_next_level*100).to_i
+    ((@user.exp - xp_for_level(@level))/@exp_for_next_level*100).to_i
   end
 
 end

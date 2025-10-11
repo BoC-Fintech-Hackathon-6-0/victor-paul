@@ -4,7 +4,7 @@
     <div style="width:<%= @percent_to_next_level %>%; height:50px" class="bg-secondary" >
     </div>
   </div>
-  <p class="text-primary"><%= "#{@exp_for_next_level.to_i - @user.exp}" %> Bottles left to level up!</p>
+  <p class="text-primary"><%= "#{@bottles_to_level_up.to_i}" %> Bottles left to level up!</p>
 
   <div class="border border-5 border-secondary mb-3" style="width:220px; height:220px; border-radius:400px; display: grid; place-items:center">
     <div style="text-align:center;">
@@ -15,7 +15,7 @@
 
   <button class="btn btn-primary rounded-5 px-4 py-2 mb-4">SHOW QR CODE</button>
 
-  <p><%= "You've saved #{@carbon}Kg of Carbon Emissions" %></p>
+  <p>You've saved <b><%= @carbon %>Kg</b> of Carbon Emissions!</p>
   <%= image_tag "turtle.png", alt: "Turtle Mascot", style: "height:150px"%>
 
   <%= raw @svg %>
