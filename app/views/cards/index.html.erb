@@ -1,1 +1,11 @@
 <h1 class="text-primary fw-bold">My Cards</h1>
+<% @cards.each do |card| %>
+  <div class="mb-4">
+    <h3 style="text-transform:capitalize"><%= "#{card.card_type} Card:" %></h3>
+    <div class="bg-primary p-4 m-1 rounded-3 mb-2" style="box-shadow: 0 2px 4px gray">
+      <h1 class="bg-white text-primary fw-bold p-3 rounded-3 text-center" style="text-shadow: 0 2px 2px rgba(55,55,55,0.5)"><%= card.number %></h1>
+    </div>
+    <%= button_to "Delete card", card_path(card), method: :delete, class: "btn btn-danger" %>
+  </div>
+<% end %>
+<%= link_to "+ Add New Card", new_card_path, class: "fs-2"%>

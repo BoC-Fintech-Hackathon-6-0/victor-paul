@@ -17,16 +17,19 @@ class CardsController < ApplicationController
     def create
       @card = Current.session.user.cards.new(card_params)
       if @card.save
-          redirect_to cards_path
+        redirect_to cards_path, notice: "Card Created Successfully."
       else            
-        render :new, status: :unprocessable_entity
+        redirect_to cards_path, alert: "Error Creating Card."
       end
     end
 
     def destroy
-        @card = Current.session.user.cards.find(params[:id])
-        @card.destroy
-        redirect_to cards_path
+      @card = Current.session.user.cards.find(params[:id])
+      if @card.destroy
+        redirect_to cards_path, notice: "Card Deleted Successfully."
+      else
+        redirect_to cards_path, alert: "Error Deleting Card."
+      end
     end
 
     private
