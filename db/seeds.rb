@@ -8,4 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-User.create!(email_address: "1@1.1", password: "1")
+User.create!(email_address: "1@1.1", password: "1", tokens: "10000", exp: "2000")
+
+
+
