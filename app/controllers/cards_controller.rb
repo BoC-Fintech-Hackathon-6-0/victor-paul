@@ -2,16 +2,15 @@ class CardsController < ApplicationController
     
     def index
       @cards = Current.session.user.cards
+      owned_types = Current.session.user.cards.pluck(:card_type)
+      @available_types = Card::TYPES - owned_types
     end
 
     def new
       @card = Card.new
 
-      all_types = Card::TYPES
-
       owned_types = Current.session.user.cards.pluck(:card_type)
-
-      @available_types = all_types - owned_types
+      @available_types = Card::TYPES - owned_types
     end
 
     def create

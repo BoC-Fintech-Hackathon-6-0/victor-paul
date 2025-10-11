@@ -1,0 +1,9 @@
+<h1 class="text-primary fw-bold mb-4">My Coupons</h1>
+
+<% @coupons.each do |coupon| %>
+  <div class="bg-primary p-4 rounded-3 mb-5 shadow-sm">
+    <h1 class="text-white"><%= coupon.description %></h1>
+    <h1 class="bg-white text-primary p-1 rounded-2 text-center"><%= coupon.code %></h1>
+    <p class="text-white mb-0">Expires on: <%= coupon.expiration_date %></p>
+  </div>
+<% end %>

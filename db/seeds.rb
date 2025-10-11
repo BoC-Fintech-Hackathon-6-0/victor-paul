@@ -16,7 +16,7 @@ UserReward.delete_all
 UserOffer.delete_all
 RecyclingEvent.delete_all
 User.delete_all
-Offer.delete_all
+Offer.delete_all  
 
 u1 = User.create(email_address: "1@1.1", password: "1", tokens: "342", exp: "280")
 
