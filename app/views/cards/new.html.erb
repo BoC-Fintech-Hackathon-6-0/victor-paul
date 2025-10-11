@@ -1,0 +1,12 @@
+<h1>Add Your Card</h1>
+
+<%= form_with model: @card do |f| %>
+  <%= f.select :card_type, @available_types, prompt: "Choose card type" %>
+
+  <%= f.label "Number:" %>
+  <%= f.text_field :number %>
+
+  <%= f.submit "Create Card" %>
+<% end %>
+
+<%= link_to "Back", cards_path %>
