@@ -1,57 +1,66 @@
-<h1 class="text-primary fw-bold">Profile</h1>
-<%= button_to "Log Out", session_path(Current.session), method: :delete, class: "btn btn-danger mb-3" %>
+<%= button_to "Log Out", session_path, method: :delete, class: "btn btn-danger" %>
 
-<h4 class="mb-0">Monthly Recycling Summary:</h4>
+<h2 class="mb-3 mt-4">Past Exchanges</h2>
+<% @past_exchanges.each do |exchange| %>
+  <hr>
+  <p class="mb-0">Date: <%= exchange.created_at.strftime("%d %b %Y %H:%M") %></p>
+  <p class="mb-0">Offer: <%= exchange.offer.description %></p>
+  <p class="mb-4">Tokens: <%= exchange.tokens %></p>
+<% end %>
+<hr>
+ 
+<h2>Monthly Recycling Summary</h2>
+
+<!-- Canvas container -->
 <div style="width: 100%; max-width: 700px; height: 400px;">
   <canvas id="monthlyChart"></canvas>
 </div>
 
-<h4 class="mb-0 mt-4">Past Exchanges</h4>
-<% @past_exchanges.each do |exchange| %>
-  <%= exchange.inspect %>
-<% end %>
-
-<!-- Include Chart.js via CDN -->
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js
+"></script>
 
 <script>
-  // Properly embed Ruby hash as JavaScript object
-  document.addEventListener("DOMContentLoaded", function() {
-  const chartData = <%= monthly_recycling_chart_data(@user).to_json.html_safe %>;
+  function renderMonthlyChart() {
+    const canvas = document.getElementById('monthlyChart');
+    if (!canvas) return; // canvas not yet in DOM
 
-  console.log(chartData); // optional: check in browser console
+    const chartData = <%= monthly_recycling_chart_data(@user).to_json.html_safe %>;
+    const ctx = canvas.getContext('2d');
 
-  const ctx = document.getElementById('monthlyChart').getContext('2d');
-
-  const monthlyChart = new Chart(ctx, {
-    type: 'line', // <-- changed from 'bar' to 'line'
-    data: {
-      labels: chartData.labels, // ["2025-01","2025-02",...]
-      datasets: [{
-        label: 'Bottles Recycled',
-        data: chartData.data, // [50,70,30,...]
-        fill: false, // no area under the line
-        borderColor: 'rgba(54, 162, 235, 1)',
-        backgroundColor: 'rgba(54, 162, 235, 0.5)',
-        tension: 0.3, // smooth line curves
-        pointRadius: 5, // size of points
-        pointBackgroundColor: 'rgba(54, 162, 235, 1)',
-        pointBorderColor: '#fff'
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: { stepSize: 10 }
-        }
+    window.monthlyChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartData.labels,           // ["2025-01","2025-02",...]
+        datasets: [{
+          label: 'Recycling Amount',
+          data: chartData.data,             // [50,70,30,...]
+          fill: false,
+          borderColor: 'rgba(0, 153, 255, 1)',
+          backgroundColor: 'rgba(54, 162, 235, 0.5)',
+          tension: 0.3,
+          pointRadius: 5,
+          pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+          pointBorderColor: '#fff'
+        }]
       },
-      plugins: {
-        legend: { display: true },
-        tooltip: { enabled: true }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 10 }
+          }
+        },
+        plugins: {
+          legend: { display: true },
+          tooltip: { enabled: true }
+        }
       }
-    }
-  });
-  });
+    });
+  }
+
+  // Turbo-safe: run on initial load and every Turbo page visit
+  document.addEventListener('turbo:load', renderMonthlyChart);
 </script>

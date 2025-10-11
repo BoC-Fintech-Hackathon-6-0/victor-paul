@@ -22,6 +22,8 @@ Rails.application.routes.draw do
   resources :coupons, only: %i[ index ]
   resources :rewards, only: %i[ index ]
   resources :profile, only: %i[ index ]
+  resources :bins, only: %i[ index ]
+  
   get '/api/add_tokens', to: 'users#add_tokens'
 
 end
