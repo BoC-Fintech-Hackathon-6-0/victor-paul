@@ -23,6 +23,7 @@
   </head>
 
   <body>
+    <div style="max-width:375px; min-height:100vh; margin:0 auto; position:relative;">
     <% if alert %>
       <h4 class="bg-danger text-white p-3">
         <%= alert %>
@@ -34,7 +35,8 @@
         <%= notice %>
       </h4>
     <% end %>
-    
+  
     <%= yield %>
+    </div>
   </body>
 </html>

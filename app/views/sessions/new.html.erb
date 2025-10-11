@@ -1,10 +1,16 @@
-<h1>Log In</h1>
+<div class="bg-secondary p-4 d-flex jutsify-content-center align-items-center" style="min-height:100vh">
+  <div class="bg-white rounded-3 p-4" style="height:90vh">
+    <h1 class="text-primary mb-3">Log In</h1>
 
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
+    <%= form_with url: session_path do |form| %>
+      <%= form.label :email_address %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "form-control" %><br>
+      <%= form.label :password %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "form-control" %><br>
+      <%= form.submit "Log In", class: "btn btn-primary" %>
+    <% end %>
+    <br>
 
-<%= link_to "Don't have an account? Sign Up.", new_user_path%>
+    <%= link_to "Don't have an account? Log In.", new_user_path %>
+  </div>
+</div>
