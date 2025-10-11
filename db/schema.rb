@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_11_141935) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_11_154619) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_11_141935) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "category"
+  end
+
+  create_table "recycling_events", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "transaction_date"
+    t.integer "amount"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_recycling_events_on_user_id"
   end
 
   create_table "recycling_sessions", force: :cascade do |t|
@@ -96,6 +105,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_11_141935) do
 
   add_foreign_key "cards", "users"
   add_foreign_key "coupons", "users"
+  add_foreign_key "recycling_events", "users"
   add_foreign_key "recycling_sessions", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "user_offers", "offers"

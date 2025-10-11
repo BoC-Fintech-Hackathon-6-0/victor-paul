@@ -14,6 +14,7 @@ Card.delete_all
 Coupon.delete_all
 UserReward.delete_all
 UserOffer.delete_all
+RecyclingEvent.delete_all
 User.delete_all
 Offer.delete_all
 
@@ -37,13 +38,24 @@ Reward.create!(description: "1 day free bus rides", level: "25")
 u1.coupons.create(description: "1 Free Coffee", expiration_date: Date.new(2025, 12, 25))
 u1.coupons.create(description: "10% off fuel", expiration_date: Date.new(2026, 1, 13))
 
+u1.recycling_events.create(transaction_date: Date.new(2025, 1, 25), amount: 30)
+u1.recycling_events.create(transaction_date: Date.new(2025, 2, 25), amount: 50)
+u1.recycling_events.create(transaction_date: Date.new(2025, 3, 25), amount: 44)
+u1.recycling_events.create(transaction_date: Date.new(2025, 4, 25), amount: 52)
+u1.recycling_events.create(transaction_date: Date.new(2025, 5, 25), amount: 49)
+u1.recycling_events.create(transaction_date: Date.new(2025, 6, 25), amount: 60)
+u1.recycling_events.create(transaction_date: Date.new(2025, 7, 25), amount: 62)
+u1.recycling_events.create(transaction_date: Date.new(2025, 8, 25), amount: 57)
+u1.recycling_events.create(transaction_date: Date.new(2025, 9, 25), amount: 46)
+
+
+
 
 u1.offers << o1
 u1.offers << o2
 
 u1.rewards << r1
 u1.rewards << r2
-
 
 
 
