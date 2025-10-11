@@ -17,6 +17,10 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
@@ -25,17 +29,17 @@
   <body>
     <div style="max-width:375px; min-height:100vh; margin:0 auto; position:relative;">
     <% if alert %>
-      <h4 class="bg-danger text-white p-3">
+      <h4 class="bg-danger text-white p-3 mb-0">
         <%= alert %>
       </h4>
     <% end %>
     
     <% if notice %>
-      <h4 class="bg-success text-white p-3">
+      <h4 class="bg-success text-white p-3 mb-0">
         <%= notice %>
       </h4>
     <% end %>
-  
+    <%= render 'shared/navbar' %>
     <%= yield %>
     </div>
   </body>
