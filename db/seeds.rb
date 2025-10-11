@@ -48,11 +48,8 @@ u1.recycling_events.create(transaction_date: Date.new(2025, 7, 25), amount: 62)
 u1.recycling_events.create(transaction_date: Date.new(2025, 8, 25), amount: 57)
 u1.recycling_events.create(transaction_date: Date.new(2025, 9, 25), amount: 46)
 
-
-
-
-u1.offers << o1
-u1.offers << o2
+u1.user_offers.create!(offer: o1, tokens: o1.tokens)
+u1.user_offers.create!(offer: o2, tokens: o2.tokens)
 
 u1.rewards << r1
 u1.rewards << r2
