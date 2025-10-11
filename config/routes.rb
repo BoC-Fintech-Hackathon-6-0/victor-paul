@@ -17,7 +17,10 @@ Rails.application.routes.draw do
   resources :users, only: %i[ new create ]
   resources :cards, only: %i[ index new create destroy]
   resources :recycling_sessions,  only: %i[ new index ]
-
+  resources :offers, only: %i[ index ]
+  resources :user_offers, only: %i[ create]
+  resources :coupons, only: %i[ index ]
+  
   get '/api/add_tokens', to: 'users#add_tokens'
 
 end
