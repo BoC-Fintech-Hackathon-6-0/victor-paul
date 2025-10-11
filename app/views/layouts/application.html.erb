@@ -39,7 +39,11 @@
         <%= notice %>
       </div>
     <% end %>
-    <%= render 'shared/navbar' %>
+    
+    <% unless current_page?(new_session_path) || current_page?(new_user_path) %>
+      <%= render 'shared/navbar' %>
+    <% end %>
+
     <%= yield %>
     </div>
   </body>
