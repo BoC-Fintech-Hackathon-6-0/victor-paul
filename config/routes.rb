@@ -16,5 +16,8 @@ Rails.application.routes.draw do
   resources :homepage, only: [:index]
   resources :users, only: %i[ new create ]
   resources :cards, only: %i[ index new create destroy]
+  resources :recycling_sessions,  only: %i[ new index ]
+
+  get '/api/add_tokens', to: 'users#add_tokens'
 
 end
