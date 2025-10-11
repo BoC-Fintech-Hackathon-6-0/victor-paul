@@ -15,7 +15,7 @@ UserOffer.delete_all
 User.delete_all
 Offer.delete_all
 
-u1 = User.create(email_address: "1@1.1", password: "1", tokens: "10000", exp: "100")
+u1 = User.create(email_address: "1@1.1", password: "1", tokens: "342", exp: "100")
 
 u1.cards.create!(card_type: "bus", number: "1550")
 u1.cards.create!(card_type: "bike", number: "35125")

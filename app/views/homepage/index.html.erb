@@ -1,5 +1,22 @@
 <div class="d-flex flex-column justify-content-center align-items-center">
-  <h1 class="text-primary fw-bold"><%= "Level #{@level}" %></h1>
+  <h1 class="text-primary fw-bold mt-2"><%= "Level #{@level}" %></h1>
+  <div class="w-100 border border-primary border-4 rounded-5" style="height:50px; overflow: hidden;">
+    <div style="width:<%= @percent_to_next_level %>%; height:50px" class="bg-secondary" >
+    </div>
+  </div>
+  <p class="text-primary"><%= "#{@exp_for_next_level.to_i - @user.exp}" %> Bottles left to level up!</p>
+
+  <div class="border border-5 border-secondary mb-3" style="width:220px; height:220px; border-radius:400px; display: grid; place-items:center">
+    <div style="text-align:center;">
+      <h1 class="text-primary fw-bold mb-0" style="font-size: 65px; line-height:0.8;"><%= @user.tokens %></h1>
+      <p class="mb-0">Tokens</p>
+    </div>
+  </div>
+
+  <button class="btn btn-primary rounded-5 px-4 py-2 mb-4">SHOW QR CODE</button>
+
+  <p><%= "You've saved #{@carbon}Kg of Carbon Emissions" %></p>
+  <%= image_tag "turtle.png", alt: "Turtle Mascot", style: "height:150px"%>
 
   <%= button_to "Log Out", session_path, method: :delete, notice: "Logged Out Successfully" %>
 </div>
