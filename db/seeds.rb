@@ -28,6 +28,8 @@ o2 = Offer.create(description: "10 minutes bike", tokens: "15", exp_required: "0
 o3 = Offer.create(description: "1 time parking", tokens: "7", exp_required: "0", category: "parking")
 o4 = Offer.create(description: "1 month parking", tokens: "150", exp_required: "0", category: "parking")
 o5 = Offer.create(description: "jinius", tokens: "200", exp_required: "0", category: "jinius")
+o6 = Offer.create(description: "wallet payment", tokens: "0", exp_required: "0", category: "wallet")
+
 
 r1 = Reward.create!(description: "1 Free Coffee", level: "5")
 r2 = Reward.create!(description: "10% off fuel", level: "10")
