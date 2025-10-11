@@ -15,7 +15,6 @@ class CardsController < ApplicationController
     end
 
     def create
-      binding.pry
       @card = Current.session.user.cards.new(card_params)
       if @card.save
           redirect_to cards_path
