@@ -18,5 +18,7 @@
   <p><%= "You've saved #{@carbon}Kg of Carbon Emissions" %></p>
   <%= image_tag "turtle.png", alt: "Turtle Mascot", style: "height:150px"%>
 
+  <%= raw @svg %>
+
   <%= button_to "Log Out", session_path, method: :delete, notice: "Logged Out Successfully" %>
 </div>
