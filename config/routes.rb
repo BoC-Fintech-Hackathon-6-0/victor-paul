@@ -15,4 +15,6 @@ Rails.application.routes.draw do
   root "sessions#new"
   resources :homepage, only: [:index]
   resources :users, only: %i[ new create ]
+  resources :cards, only: %i[ index new create destroy]
+
 end

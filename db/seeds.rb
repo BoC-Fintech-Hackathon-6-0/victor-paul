@@ -20,13 +20,12 @@ u1 = User.create(email_address: "1@1.1", password: "1", tokens: "10000", exp: "1
 u1.cards.create!(card_type: "bus", number: "1550")
 u1.cards.create!(card_type: "bike", number: "35125")
 
-o1 = Offer.create(description: "Cool t-shirt", tokens: "50", exp_required: "10")
-o2 = Offer.create(description: "Iphone 27 Pro Max Ultra Great", tokens: "3050", exp_required: "560")
-o3 = Offer.create(description: "Willow Pillow", tokens: "15", exp_required: "35")
-o4 = Offer.create(description: "Coffee Cup", tokens: "8", exp_required: "10")
+o1 = Offer.create(description: "1 month", tokens: "200", exp_required: "700", category: "mobility")
+o2 = Offer.create(description: "10 minutes bike", tokens: "15", exp_required: "560", category: "mobility")
+o3 = Offer.create(description: "jinius", tokens: "200", exp_required: "35", category: "jinius")
 
 u1.offers << o1
-u1.offers << o4
+u1.offers << o2
 
 
 
