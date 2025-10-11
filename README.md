@@ -1,3 +1,3 @@
 # GreenMove
 
-Recycling Rewards System promoting Green Mobility for Cyprus.
+Recycling Reward System promoting Green Mobility for Cyprus.
