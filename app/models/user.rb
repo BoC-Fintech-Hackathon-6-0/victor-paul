@@ -3,7 +3,7 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
 
   has_many :user_offers
-  has_many :offers, through :user_offers
+  has_many :offers, through: :user_offers
 
   has_many :cards
   has_many :coupons
