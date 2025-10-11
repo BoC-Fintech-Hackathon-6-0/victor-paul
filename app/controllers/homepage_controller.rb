@@ -8,10 +8,7 @@ class HomepageController < ApplicationController
     tokens = @user.tokens + @user.offers.sum(:tokens)
     @carbon = tokens * 0.2
 
-  end
-
-  def qr_code
-    qr = RQRCode::QRCode.new("https://google.com") 
+    qr = RQRCode::QRCode.new("http://198.192.50.70/recycling_sessions/new?user_id=#{@user.id}") 
     @svg = qr.as_svg(
       offset: 0,
       color: '000',
