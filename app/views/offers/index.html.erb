@@ -2,7 +2,7 @@
 <h3 class="btn btn-primary fw-bold"><%= @tokens %> Tokens</h3>
 
 <h1 class="mb-0 mt-4">Mobility:</h1>
-<div class="d-flex overflow-auto gap-3 py-3" style="white-space: nowrap;">
+<div class="d-flex overflow-auto gap-3 py-3">
   <% @mobility.each do |offer| %>
     <div class="bg-primary p-3 rounded-3 flex-shrink-0" style="width: 80%; min-width: 300px; box-shadow: 0px 2px 3px gray">
       <p class="text-white fs-4 mb-2"><%= offer.description %></p>
@@ -14,7 +14,7 @@
 </div>
 
 <h1 class="mb-0 mt-4">Parking:</h1>
-<div class="d-flex overflow-auto gap-3 py-3" style="white-space: nowrap;">
+<div class="d-flex overflow-auto gap-3 py-3">
   <% @parking.each do |offer| %>
     <div class="bg-primary p-3 rounded-3 flex-shrink-0" style="width: 80%; min-width: 300px; box-shadow: 0px 2px 3px gray">
       <p class="text-white fs-4 mb-2"><%= offer.description %></p>
