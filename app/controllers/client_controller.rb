@@ -8,6 +8,9 @@ class ClientController < ApplicationController
   def new
     @amount = params[:tokens]
   end
+  
+  def success
+  end 
 
   def create
     amount = params[:tokens]
@@ -19,6 +22,8 @@ class ClientController < ApplicationController
   end
 
   def edit
-    @amount = params[:tokens]
+    @token_amount = params[:tokens].to_i
+    @euro_amount = @token_amount.to_f / 100
+    @user = User.find(params[:id])
   end
 end

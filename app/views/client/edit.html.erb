@@ -1,3 +1,15 @@
-<h1>Here you actually pay</h1>
+<h1>Pay with GreenTokens:</h1>
+<h3 class="mb-0">Total in euros:</h3>
+<p>€<%= @euro_amount %></p>
 
-<%= button_to "Confirm", user_offers_path(tokens: @amount, offer_id: Offer.last.id)%>
+<h3 class="mb-0">Total in tokens</h3>
+<p><%= @token_amount %></p>
+
+<h3 class="mb-0">Your tokens:</h3>
+<p><%= @user.tokens %></p>
+
+<h3 class="mb-0">Remaining Tokens:</h3>
+<p><%= @user.tokens - @token_amount %></p>
+
+
+<%= button_to "Confirm", user_offers_path, params: { offer_id: Offer.last.id, tokens: @token_amount }, class: "btn btn-primary" %>
