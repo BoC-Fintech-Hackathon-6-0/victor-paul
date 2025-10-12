@@ -1,7 +1,6 @@
 class UserOffersController < ApplicationController
 
   def create
-    binding.pry
     @offer = Offer.find(params[:offer_id])
     @user = Current.session.user
 
