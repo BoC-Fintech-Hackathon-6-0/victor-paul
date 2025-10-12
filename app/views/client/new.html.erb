@@ -3,7 +3,7 @@
     <%= image_tag "logo.png", alt: "GreenMove Logo", class: "w-100 mb-3" %>
     <h1 class="text-primary mb-3">Log In</h1>
 
-    <%= form_with url: client_index_path do |form| %>
+    <%= form_with url: client_index_path(tokens: @amount) do |form| %>
       <%= form.label :email_address %>
       <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "form-control" %><br>
       <%= form.label :password %>

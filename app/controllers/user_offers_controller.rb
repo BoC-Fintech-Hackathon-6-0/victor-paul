@@ -1,14 +1,20 @@
 class UserOffersController < ApplicationController
 
   def create
+    binding.pry
     @offer = Offer.find(params[:offer_id])
     @user = Current.session.user
 
-    if @user.tokens >= @offer.tokens
-      @user_offer = @user.user_offers.new(offer: @offer)
+    tokens = @offer.tokens
+    if params[:tokens]
+      tokens = params[:tokens].to_i
+    end
+
+    if @user.tokens >= tokens
+      @user_offer = @user.user_offers.new(offer: @offer, tokens: tokens)
 
       if @user_offer.save
-        @user.tokens -= @offer.tokens
+        @user.tokens -= tokens
         @user.save!
 
         if @offer.category == "parking"
