@@ -23,7 +23,8 @@ Rails.application.routes.draw do
   resources :rewards, only: %i[ index ]
   resources :profile, only: %i[ index ]
   resources :bins, only: %i[ index ]
-  resources :client, only: %i[ new create index edit]
+  resources :client, only: %i[ new create index edit ]
+  get '/success', to: "client#success"
   
   get '/api/add_tokens', to: 'users#add_tokens'
 
